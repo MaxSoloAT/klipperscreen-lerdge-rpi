@@ -1,0 +1,18 @@
+[Unit]
+Description=KlipperScreen on the SPI LCD (STM32)
+After=systemd-udevd.service systemd-modules-load.service moonraker.service
+StartLimitIntervalSec=0
+
+[Service]
+User=@USER@
+ExecStart=@DIR@/app/start.sh
+RuntimeDirectory=klipper-lcd
+RuntimeDirectoryMode=0700
+Environment=XDG_RUNTIME_DIR=/run/klipper-lcd
+Restart=always
+RestartSec=3
+# 2 = mistake in lcd.conf: retrying would not help
+RestartPreventExitStatus=2
+
+[Install]
+WantedBy=multi-user.target
