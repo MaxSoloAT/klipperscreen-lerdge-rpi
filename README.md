@@ -11,6 +11,10 @@ KlipperScreen → sway (virtual 480×320 screen) → stream_screen.py → SPI �
 KlipperScreen ← sway ← touch_mouse.py ← SPI ← XPT2046 touchscreen
 ```
 
+![Boot image on the Lerdge LCD V2.0](docs/boot-screen.jpg)
+
+*The boot image stays on the display until KlipperScreen starts.*
+
 ## Features
 
 - Sends only the parts of the screen that changed, compressed. Small changes take 5–15 ms to send.
@@ -138,6 +142,7 @@ python3 ~/klipper-lcd/app/send_image.py --pattern
 | `app/touch.py`, `app/touch_mouse.py` | XPT2046 driver and virtual Linux touchscreen |
 | `app/ks_touch.py` | runs KlipperScreen so that sliders respond to touch |
 | `app/send_image.py` | sends a single picture, for testing |
+| `docs/` | photo for this README |
 | `PROTOCOL.md` | [protocol description](PROTOCOL.md) |
 
 ## Disclaimer
