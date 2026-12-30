@@ -4,7 +4,7 @@ Run KlipperScreen on a Lerdge 480×320 touchscreen from a Raspberry Pi over SPI.
 
 The picture goes to the STM32 on the screen board, which draws it; touches come back to KlipperScreen. It runs as a systemd service: it starts with the Raspberry Pi and restarts after a failure.
 
-This is one half of the project. The other half is **klipperscreen-lerdge-stm32**, the firmware for the screen board. Use matching versions of both: older firmware does not understand the compressed data.
+This is one half of the project. The other half is [klipperscreen-lerdge-stm32](https://github.com/MaxSoloAT/klipperscreen-lerdge-stm32), the firmware for the screen board. Use matching versions of both: older firmware does not understand the compressed data.
 
 ```
 KlipperScreen → sway (virtual 480×320 screen) → stream_screen.py → SPI → STM32 → display
