@@ -35,9 +35,14 @@ export WLR_BACKENDS=headless,libinput WLR_RENDERER=pixman
 export LIBSEAT_BACKEND=noop WLR_LIBINPUT_NO_DEVICES=1     # input without anybody logged in
 trap 'kill $(jobs -p) 2>/dev/null' EXIT
 
+# No fullscreen: when a KlipperScreen dialog opens over a fullscreen window, sway gives it
+# the touches but keeps showing the old window. Borderless windows fill the screen anyway.
 cat > "$XDG_RUNTIME_DIR/klipper-lcd-sway.conf" <<EOF
 output HEADLESS-1 resolution 480x320 position 0 0
 input type:touch map_to_output HEADLESS-1
+default_border none
+default_floating_border none
+for_window [title=".*"] fullscreen disable
 exec $APP/start.sh klipperscreen
 EOF
 # grim triggers one harmless "DRM FD" error per second; keep it out of the journal
