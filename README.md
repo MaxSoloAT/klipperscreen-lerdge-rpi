@@ -143,3 +143,7 @@ python3 ~/klipper-lcd/app/send_image.py --pattern
 ## Disclaimer
 
 Unofficial project, not affiliated with KlipperScreen or Lerdge.
+
+## License
+
+[MIT](LICENSE).
