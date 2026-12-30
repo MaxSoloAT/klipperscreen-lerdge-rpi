@@ -2,8 +2,8 @@
 
 This document specifies the SPI protocol the Raspberry Pi uses to send 480×320
 images to an STM32, which reassembles them and blits them to its display. It is
-the contract between `rpi_spi.py` (sender, Raspberry Pi repository) and `Core/Src/main.c`
-(receiver, STM32 firmware repository). Both sides **must** agree on every
+the contract between `rpi_spi.py` (sender, klipperscreen-lerdge-rpi) and `Core/Src/main.c`
+(receiver, klipperscreen-lerdge-stm32). Both sides **must** agree on every
 constant and byte order below.
 
 The Pi is the SPI **master**; the STM32 is the SPI **slave**.

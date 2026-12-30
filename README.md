@@ -1,8 +1,10 @@
-# KlipperScreen SPI display: Raspberry Pi
+# klipperscreen-lerdge-rpi
 
-Shows KlipperScreen on a 480×320 display connected through an STM32 board, and sends touches back. It runs as a systemd service: it starts with the Raspberry Pi and restarts after a failure.
+Run KlipperScreen on a Lerdge 480×320 touchscreen from a Raspberry Pi over SPI.
 
-This is one half of the project. The other half is the companion STM32 firmware repository. Use matching versions of both: older firmware does not understand the compressed data.
+The picture goes to the STM32 on the screen board, which draws it; touches come back to KlipperScreen. It runs as a systemd service: it starts with the Raspberry Pi and restarts after a failure.
+
+This is one half of the project. The other half is **klipperscreen-lerdge-stm32**, the firmware for the screen board. Use matching versions of both: older firmware does not understand the compressed data.
 
 ```
 KlipperScreen → sway (virtual 480×320 screen) → stream_screen.py → SPI → STM32 → display
@@ -21,7 +23,7 @@ KlipperScreen ← sway ← touch_mouse.py ← SPI ← XPT2046 touchscreen
 
 - Raspberry Pi with **Raspberry Pi OS based on Debian 13 (Trixie)** or newer. Touch would hang on older versions, so the installer refuses them. Developed on a Raspberry Pi 4.
 - **KlipperScreen** already installed (`~/KlipperScreen` and `~/.KlipperScreen-env`, where KIAUH puts it).
-- The STM32 board flashed with the companion firmware.
+- The STM32 board flashed with the klipperscreen-lerdge-stm32 firmware.
 
 ## Wiring
 
@@ -40,13 +42,13 @@ KlipperScreen ← sway ← touch_mouse.py ← SPI ← XPT2046 touchscreen
 1. Copy this repository to the Pi: either `git clone` it there, or copy the folder from your computer (use your own folder, user name and address):
 
    ```bash
-   scp -r RaspberryPi pi@192.168.1.50:~
+   scp -r klipperscreen-lerdge-rpi pi@192.168.1.50:~
    ```
 
 2. On the Pi, run the installer from that folder **without sudo**:
 
    ```bash
-   cd ~/RaspberryPi
+   cd ~/klipperscreen-lerdge-rpi
    bash install.sh
    ```
 
@@ -137,3 +139,7 @@ python3 ~/klipper-lcd/app/send_image.py --pattern
 | `app/ks_touch.py` | runs KlipperScreen so that sliders respond to touch |
 | `app/send_image.py` | sends a single picture, for testing |
 | `PROTOCOL.md` | [protocol description](PROTOCOL.md) |
+
+## Disclaimer
+
+Unofficial project, not affiliated with KlipperScreen or Lerdge.
